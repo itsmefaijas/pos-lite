@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POS Lite: free offline point of sale</title>
+  <meta name="description" content="A free point of sale that works offline: product buttons, VAT, cash change, 80mm receipts and a day summary. Data stays on the device.">
+  <meta name="theme-color" content="#0B1F33">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1 id="shop">POS Lite</h1><span id="clock"></span></header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="sell" aria-selected="true">Sell</button>
+      <button role="tab" data-tab="sales" aria-selected="false">Today</button>
+      <button role="tab" data-tab="setup" aria-selected="false">Setup</button>
+    </div>
+    <section id="sell" class="pos">
+      <div class="card"><input id="find" type="search" placeholder="Search products" style="margin-bottom:.6rem"><div class="tiles" id="tiles"></div></div>
+      <div class="card cart">
+        <h2>Cart</h2><ul id="cart"></ul>
+        <p class="muted" id="vatLine"></p>
+        <p class="tot" id="total">0</p>
+        <label class="field"><span>Cash received</span><input id="cash" type="number" step="any" min="0" inputmode="decimal"></label>
+        <div class="pay" id="quick"></div>
+        <p id="change" class="note" hidden></p>
+        <div class="pay"><button type="button" class="primary" id="payCash">Cash</button><button type="button" class="primary" id="payCard">Card</button><button type="button" id="clear">Clear</button></div>
+        <p id="msg" class="muted" role="status"></p>
+      </div>
+    </section>
+    <section id="sales" class="card" hidden>
+      <h2 id="dayTitle">Today</h2>
+      <div class="kpis" id="kpis"></div>
+      <table><thead><tr><th>#</th><th>Time</th><th>Items</th><th>Total</th><th>Method</th><th></th></tr></thead><tbody id="saleRows"></tbody></table>
+      <div class="actions"><button type="button" id="csv">Download all sales (CSV)</button></div>
+    </section>
+    <section id="setup" class="card" hidden>
+      <div class="row">
+        <label class="field"><span>Shop name</span><input id="sName"></label>
+        <label class="field"><span>Receipt footer</span><input id="sFoot"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Currency</span><input id="sCur"></label>
+        <label class="field"><span>Decimals</span><select id="sDec"><option>3</option><option>2</option><option>0</option></select></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>VAT %</span><input id="sVat" type="number" step="any"></label>
+        <label class="field"><span>Prices</span><select id="sInc"><option value="1">include VAT</option><option value="0">exclude VAT</option></select></label>
+      </div>
+      <label class="field"><span>Products, one per line: <code>Name, price</code></span><textarea id="sProd" spellcheck="false"></textarea></label>
+      <div class="actions"><button type="button" class="primary" id="saveSetup">Save setup</button></div>
+      <p class="muted">Everything is stored in this browser. Download the CSV regularly as a backup.</p>
+    </section>
+  </main>
+  <div id="receipt"></div>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/pos-lite">Source on GitHub</a> · MIT</footer>
+  <script src="pos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

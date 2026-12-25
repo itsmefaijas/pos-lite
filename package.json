@@ -1,0 +1,1 @@
+{ "name": "pos-lite", "version": "1.0.0", "description": "Offline point of sale web app", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "scripts": { "test": "node --test" } }
