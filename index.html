@@ -26,23 +26,44 @@
       <button role="tab" data-tab="setup" aria-selected="false">Setup</button>
     </div>
     <section id="sell" class="pos">
-      <div class="card"><input id="find" type="search" placeholder="Search products" style="margin-bottom:.6rem"><div class="tiles" id="tiles"></div></div>
+      <div class="card"><input id="find" type="search" placeholder="Search products (Enter adds the first match)" style="margin-bottom:.6rem"><div class="chips" id="cats"></div><div class="tiles" id="tiles"></div><p class="warn" id="lowNote" hidden></p></div>
       <div class="card cart">
         <h2>Cart</h2><ul id="cart"></ul>
+        <div class="disc">
+          <label class="field"><span>Discount</span><input id="discVal" type="number" step="any" min="0" inputmode="decimal" placeholder="0"></label>
+          <label class="field"><span>Type</span><select id="discType"><option value="pct">%</option><option value="amt">amount</option></select></label>
+          <label class="field"><span>Note on receipt</span><input id="note" placeholder="Table 4, customer name…"></label>
+        </div>
         <p class="muted" id="vatLine"></p>
         <p class="tot" id="total">0</p>
         <label class="field"><span>Cash received</span><input id="cash" type="number" step="any" min="0" inputmode="decimal"></label>
         <div class="pay" id="quick"></div>
         <p id="change" class="note" hidden></p>
-        <div class="pay"><button type="button" class="primary" id="payCash">Cash</button><button type="button" class="primary" id="payCard">Card</button><button type="button" id="clear">Clear</button></div>
+        <div class="pay"><button type="button" class="primary" id="payCash">Cash</button><button type="button" class="primary" id="payCard">Card</button><button type="button" class="primary" id="paySplit" title="The cash received is paid in cash and the rest by card">Cash + card</button></div>
+        <div class="pay"><button type="button" id="hold">Hold sale</button><button type="button" id="clear">Clear</button></div>
+        <div class="chips" id="held"></div>
         <p id="msg" class="muted" role="status"></p>
       </div>
     </section>
     <section id="sales" class="card" hidden>
-      <h2 id="dayTitle">Today</h2>
+      <div class="dayhead"><h2 id="dayTitle">Today</h2><input type="date" id="day" aria-label="Day to show"></div>
       <div class="kpis" id="kpis"></div>
+      <div class="two">
+        <div><h3>Best sellers</h3><ol class="best" id="best"></ol></div>
+        <div><h3>Sales by hour</h3><div class="hours" id="hours"></div></div>
+      </div>
       <table><thead><tr><th>#</th><th>Time</th><th>Items</th><th>Total</th><th>Method</th><th></th></tr></thead><tbody id="saleRows"></tbody></table>
       <div class="actions"><button type="button" id="csv">Download all sales (CSV)</button></div>
+      <div class="closeday">
+        <h3>Close the day</h3>
+        <div class="row">
+          <label class="field"><span>Opening cash (float)</span><input id="float" type="number" step="any" min="0" inputmode="decimal"></label>
+          <label class="field"><span>Cash paid out</span><input id="paidOut" type="number" step="any" min="0" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <label class="field"><span>Cash counted in the drawer</span><input id="counted" type="number" step="any" min="0" inputmode="decimal"></label>
+        <p class="note" id="closeOut"></p>
+        <div class="actions"><button type="button" id="zPrint">Print day report</button></div>
+      </div>
     </section>
     <section id="setup" class="card" hidden>
       <div class="row">
@@ -57,8 +78,12 @@
         <label class="field"><span>VAT %</span><input id="sVat" type="number" step="any"></label>
         <label class="field"><span>Prices</span><select id="sInc"><option value="1">include VAT</option><option value="0">exclude VAT</option></select></label>
       </div>
-      <label class="field"><span>Products, one per line: <code>Name, price</code></span><textarea id="sProd" spellcheck="false"></textarea></label>
-      <div class="actions"><button type="button" class="primary" id="saveSetup">Save setup</button></div>
+      <label class="field"><span>Products, one per line: <code>Name, price</code>, optionally <code>, category, stock</code></span><textarea id="sProd" spellcheck="false" placeholder="Karak tea, 0.2, Drinks, 50"></textarea></label>
+      <div class="row">
+        <label class="field"><span>Warn when stock is at or below</span><input id="sLow" type="number" min="0" step="1"></label>
+        <label class="field"><span>VAT number on receipt (optional)</span><input id="sVatNo"></label>
+      </div>
+      <div class="actions"><button type="button" class="primary" id="saveSetup">Save setup</button><button type="button" id="backup">Download backup</button><label class="btnlink">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
       <p class="muted">Everything is stored in this browser. Download the CSV regularly as a backup.</p>
     </section>
   </main>
