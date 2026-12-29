@@ -4,12 +4,12 @@
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function get(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } }
   function put(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-  var settings = get('pos-settings', { name: 'My Shop', footer: 'Thank you!', currency: 'OMR', decimals: 3, vatPercent: 5, pricesIncludeVat: true,
+  var settings = get('pos-settings', { name: 'My Shop', footer: 'Thank you!', currency: 'RO', decimals: 3, vatPercent: 5, pricesIncludeVat: true,
     products: [['Karak tea', 0.2], ['Coffee', 0.5], ['Water', 0.1], ['Sandwich', 0.8], ['Samosa', 0.1], ['Juice', 0.6], ['Cake slice', 1], ['Biscuits', 0.3]] });
   var sales = get('pos-sales', []);
   var cart = [], held = get('pos-held', []), cat = '', view = null;
   var d = function () { return settings.decimals; };
-  var money = function (m) { return settings.currency + ' ' + POS.fmt(m, d()); };
+  var money = function (m) { return (/^omr$/i.test(settings.currency) ? 'RO' : settings.currency) + ' ' + POS.fmt(m, d()); };
   function dayKey(t) { t = t || new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 
   function renderTiles() {
@@ -151,7 +151,7 @@
     $('shop').textContent = settings.name;
   }
   $('saveSetup').onclick = function () {
-    settings = { name: $('sName').value || 'My Shop', footer: $('sFoot').value, currency: $('sCur').value || 'OMR', decimals: +$('sDec').value, vatPercent: +$('sVat').value || 0, pricesIncludeVat: $('sInc').value === '1',
+    settings = { name: $('sName').value || 'My Shop', footer: $('sFoot').value, currency: $('sCur').value || 'RO', decimals: +$('sDec').value, vatPercent: +$('sVat').value || 0, pricesIncludeVat: $('sInc').value === '1',
       products: POS.parseProducts($('sProd').value), lowStock: $('sLow').value === '' ? 5 : +$('sLow').value, vatNo: $('sVatNo').value.trim() };
     put('pos-settings', settings); cart = []; loadSetup(); renderTiles(); renderCart(); renderSales(); $('msg').textContent = 'Setup saved.';
   };

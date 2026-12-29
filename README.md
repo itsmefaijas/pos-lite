@@ -24,7 +24,7 @@ A free, **offline point of sale** for a small counter: a café, a grocery, a sta
 
 ## Set up
 
-Open **Setup**, enter the shop name, currency, decimals (OMR 3, AED 2), VAT and the product list (`Name, price` per line, or `Name, price, category, stock`), then **Save setup**.
+Open **Setup**, enter the shop name, currency, decimals (RO 3, AED 2), VAT and the product list (`Name, price` per line, or `Name, price, category, stock`), then **Save setup**.
 
 Data lives in the browser's storage. Clearing browser data deletes it, so download the CSV regularly.
 
